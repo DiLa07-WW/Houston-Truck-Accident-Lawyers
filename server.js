@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const app = express();
-const port = 80; // CapRover expects the app to listen on port 80
+const port = process.env.PORT || 8080;
 
 // Custom middleware to set the correct Content-Type for .tsx files
 // This allows the browser to interpret them as JavaScript modules
