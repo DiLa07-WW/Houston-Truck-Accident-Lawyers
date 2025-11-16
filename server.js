@@ -1,26 +1,19 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+
+// CapRover will tell the app which port to use.
+// This is the correct way to set the port.
 const port = process.env.PORT || 8080;
 
-// Custom middleware to set the correct Content-Type for .tsx files
-// This allows the browser to interpret them as JavaScript modules
-app.use((req, res, next) => {
-  if (req.path.endsWith('.tsx')) {
-    res.type('application/javascript; charset=utf-8');
-  }
-  next();
-});
-
-// Serve all static files from the root directory of the project
+// Serve all static files (like index.html) from the root directory
 app.use(express.static(__dirname));
 
-// A catch-all route to ensure that any direct navigation attempts
-// are handled by serving the main index.html file.
+// A catch-all route to serve index.html
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(port, () => {
-  console.log(`Server running and listening on port ${port}`);
+  console.log(`Server running and listening on port ${port}`);
 });
