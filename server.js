@@ -2,15 +2,16 @@ const express = require('express');
 const path = require('path');
 const app = express();
 
-// This is the correct way to set the port
+// This is the correct port for CapRover
 const port = process.env.PORT || 8080;
 
-// Serve all static files from the root directory
-app.use(express.static(__dirname));
+// --- THIS IS THE MOST IMPORTANT CHANGE ---
+// Serve the "dist" folder (which contains the built React app)
+app.use(express.static(path.join(__dirname, 'dist')));
 
-// A catch-all route to serve index.html
+// A catch-all route to serve the index.html from the "dist" folder
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
 app.listen(port, () => {
