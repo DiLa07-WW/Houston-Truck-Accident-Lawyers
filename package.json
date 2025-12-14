@@ -2,11 +2,18 @@
   "name": "houston-truck-accident-lawyers-lead-gen",
   "version": "1.0.0",
   "description": "A lead generation website for individuals injured in truck accidents in Houston, offering a free case evaluation.",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "vite"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.2.11",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.4.5",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.3.0"
   }
 }

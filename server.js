@@ -1,19 +1,22 @@
 const express = require('express');
-const path = require('path');
-const app = express();
+const { createServer } = require('vite');
 
-// This is the correct port for CapRover
-const port = process.env.PORT || 8080;
+const port = 80;
 
-// --- THIS IS THE MOST IMPORTANT CHANGE ---
-// Serve the "dist" folder (which contains the built React app)
-app.use(express.static(path.join(__dirname, 'dist')));
+(async () => {
+  const app = express();
 
-// A catch-all route to serve the index.html from the "dist" folder
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
-});
+  // Create Vite server in middleware mode and configure the app type as 'spa'
+  // This enables the server to compile .tsx files on the fly
+  const vite = await createServer({
+    server: { middlewareMode: true },
+    appType: 'spa',
+  });
 
-app.listen(port, () => {
-  console.log(`Server running and listening on port ${port}`);
-});
+  // Use vite's connect instance as middleware. 
+  app.use(vite.middlewares);
+
+  app.listen(port, () => {
+    console.log(`Server running and listening on port ${port}`);
+  });
+})();
