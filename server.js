@@ -1,20 +1,31 @@
 const express = require('express');
-const { createServer } = require('vite');
+const path = require('path');
 
-const port = 80;
+const port = process.env.PORT || 80;
+const isProduction = process.env.NODE_ENV === 'production';
 
 (async () => {
   const app = express();
 
-  // Create Vite server in middleware mode and configure the app type as 'spa'
-  // This enables the server to compile .tsx files on the fly
-  const vite = await createServer({
-    server: { middlewareMode: true },
-    appType: 'spa',
-  });
+  if (isProduction) {
+    // PRODUCTION: Serve static files from 'dist' folder
+    console.log('Running in production mode');
+    app.use(express.static(path.join(__dirname, 'dist')));
 
-  // Use vite's connect instance as middleware. 
-  app.use(vite.middlewares);
+    // Handle SPA routing: send all non-static requests to index.html
+    app.get('*', (req, res) => {
+      res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+    });
+  } else {
+    // DEVELOPMENT: Use Vite middleware
+    console.log('Running in development mode');
+    const { createServer } = require('vite');
+    const vite = await createServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  }
 
   app.listen(port, () => {
     console.log(`Server running and listening on port ${port}`);
